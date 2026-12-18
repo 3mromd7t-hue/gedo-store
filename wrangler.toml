@@ -1,0 +1,22 @@
+# Cloudflare Workers deployment for Gedo Store (API + static assets).
+# Secrets are NOT stored here — set them with:
+#   wrangler secret put SUPABASE_URL
+#   wrangler secret put SUPABASE_SERVICE_ROLE_KEY
+#   wrangler secret put ADMIN_EMAIL
+#   wrangler secret put ADMIN_PASSWORD
+# 1) Apply supabase/migrations/0001_gedo_store.sql to the Supabase project.
+# 2) npm run build   (copies the SPA into pages/)
+# 3) npx wrangler deploy
+
+name = "gedo-store"
+main = "worker/index.js"
+compatibility_date = "2026-12-18"
+
+[assets]
+directory = "./pages"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+[vars]
+STORE_DRIVER = "supabase"
+GEDO_WHATSAPP = "01115835885"
