@@ -14,7 +14,7 @@ import {
   parseAmountCents,
   parseCookies,
   readJsonBody,
-  timeAgoPlaceholder,
+  slugify,
 } from './lib.js';
 import { hashPassword, randomToken, sha256Hex, verifyPassword } from './auth.js';
 import { computeTotalCents, PRICING_METHODS, PricingError } from './pricing.js';
@@ -134,8 +134,8 @@ export async function createApp({ store, config }) {
       if (slug && !/^[a-z0-9\u0600-\u06FF][a-z0-9\u0600-\u06FF-]*$/.test(slug)) {
         throw new StoreError('invalid_slug', 'معرف القسم (slug) يجب أن يحتوي حروفاً وأرقاماً وشرطات فقط');
       }
-      if (slug) out.slug = slug;
-      else if (!partial) out.slug = cleanText(body.name, 80).toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || `section-${Date.now()}`;
+      if (slug && !partial) out.slug = slug;
+      else if (!partial) out.slug = slugify(body.name) || `section-${Date.now().toString(36)}`;
     }
     if (!partial || has('description')) out.description = cleanText(body.description, 300);
     if (!partial || has('sortOrder')) {
@@ -339,7 +339,9 @@ export async function createApp({ store, config }) {
     if (!receiptRaw || typeof receiptRaw !== 'object') return fail(400, 'صورة إيصال التحويل مطلوبة', 'receipt_required');
     const contentType = cleanText(receiptRaw.contentType, 80).toLowerCase();
     if (!RECEIPT_TYPES.includes(contentType)) return fail(400, 'نوع الملف غير مدعوم (صورة JPG/PNG/WEBP أو PDF)', 'invalid_receipt_type');
-    const dataBase64 = typeof receiptRaw.dataBase64 === 'string' ? receiptRaw.dataBase64 : '';
+    const dataBase64 = typeof receiptRaw.dataBase64 === 'string'
+      ? receiptRaw.dataBase64.replace(/^data:[^;]+;base64,/, '').replace(/\s+/g, '')
+      : '';
     if (!dataBase64) return fail(400, 'صورة إيصال التحويل مطلوبة', 'receipt_required');
     const bytes = base64ToBytes(dataBase64);
     if (bytes.length === 0) return fail(400, 'ملف الإيصال فارغ', 'receipt_empty');
@@ -352,7 +354,7 @@ export async function createApp({ store, config }) {
       amountCents,
       method,
       reference,
-      receipt: { filename, contentType, size: bytes.length, dataBase64: dataBase64.replace(/^data:[^;]+;base64,/, '') },
+      receipt: { filename, contentType, size: bytes.length, dataBase64 },
     });
     return json({ deposit }, { status: 201 });
   }));
@@ -435,7 +437,8 @@ export async function createApp({ store, config }) {
 
   route('GET', '/api/admin/customers', admin(async () => {
     const users = await store.listUsers();
-    return json({ customers: users });
+    // Never send password hashes to the browser.
+    return json({ customers: users.map((u) => publicUser(u, u.balanceCents)) });
   }));
   route('PATCH', '/api/admin/customers/:id', admin(async (ctx) => {
     const status = cleanText(ctx.body.status, 20);
