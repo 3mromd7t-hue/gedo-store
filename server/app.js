@@ -231,6 +231,7 @@ export async function createApp({ store, config }) {
       receiptTypes: RECEIPT_TYPES,
       minDepositCents: MIN_DEPOSIT_CENTS,
       maxDepositCents: MAX_DEPOSIT_CENTS,
+      maxReceiptBytes: config.maxReceiptBytes,
       orderStatuses: ORDER_STATUSES.map((value) => ({ value, label: ORDER_STATUS_LABELS[value] })),
     }),
   );
