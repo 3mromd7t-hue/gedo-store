@@ -57,6 +57,7 @@ export function renderHeader() {
   const actions = document.getElementById('header-actions');
   if (!actions) return;
   const items = [];
+  items.push(themeToggleButton());
   items.push(el('a', { class: 'header-link hide-mobile', href: '#/' }, 'الرئيسية'));
   if (state.user) {
     items.push(el('a', { class: 'header-link', href: '#/account' }, 'حسابي'));
@@ -285,7 +286,73 @@ export function validQuantity(product, qty) {
   return null;
 }
 
+// ---------- light / dark theme ----------
+const THEME_KEY = 'gedo-theme';
+const THEME_COLORS = { dark: '#070708', light: '#fbf7ee' };
+const SUN_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>';
+const MOON_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.3 8.3 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>';
+
+export function currentTheme() {
+  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+}
+
+function syncThemeToggle(btn) {
+  const isLight = currentTheme() === 'light';
+  btn.innerHTML = isLight ? MOON_ICON : SUN_ICON;
+  btn.setAttribute('aria-label', isLight ? 'التبديل إلى الوضع الداكن' : 'التبديل إلى الوضع الفاتح');
+  btn.title = isLight ? 'الوضع الداكن' : 'الوضع الفاتح';
+  btn.setAttribute('aria-pressed', isLight ? 'true' : 'false');
+}
+
+export function applyTheme(theme) {
+  const isLight = theme === 'light';
+  if (isLight) document.documentElement.setAttribute('data-theme', 'light');
+  else document.documentElement.removeAttribute('data-theme');
+  const meta = document.getElementById('theme-color');
+  if (meta) meta.setAttribute('content', isLight ? THEME_COLORS.light : THEME_COLORS.dark);
+  try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch { /* storage disabled */ }
+  document.querySelectorAll('.theme-toggle').forEach(syncThemeToggle);
+}
+
+export function initTheme() {
+  const isLight = currentTheme() === 'light';
+  const meta = document.getElementById('theme-color');
+  if (meta) meta.setAttribute('content', isLight ? THEME_COLORS.light : THEME_COLORS.dark);
+  document.querySelectorAll('.theme-toggle').forEach(syncThemeToggle);
+}
+
+export function themeToggleButton() {
+  const btn = el('button', {
+    class: 'theme-toggle',
+    type: 'button',
+    onclick: () => {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      toast(next === 'light' ? 'تم تفعيل الوضع الفاتح' : 'تم تفعيل الوضع الداكن', 'success');
+    },
+  });
+  syncThemeToggle(btn);
+  return btn;
+}
+
 // ---------- shared view fragments ----------
+const CATEGORY_VISUALS = {
+  apps: { image: '/assets/categories/apps.svg', emoji: '📱' },
+  games: { image: '/assets/categories/games.svg', emoji: '🎮' },
+  social: { image: '/assets/categories/social.svg', emoji: '👥' },
+  other: { image: '/assets/categories/other.svg', emoji: '✨' },
+  generic: { image: '/assets/categories/shop.svg', emoji: '🛍️' },
+};
+
+export function categoryVisual(cat) {
+  const key = `${(cat && cat.slug) || ''} ${(cat && cat.name) || ''} ${(cat && cat.icon) || ''}`.toLowerCase();
+  if (key.includes('game') || key.includes('لعبة') || key.includes('ألعاب') || key.includes('العاب')) return CATEGORY_VISUALS.games;
+  if (key.includes('follow') || key.includes('social') || key.includes('متابع') || key.includes('سوشيال')) return CATEGORY_VISUALS.social;
+  if (key.includes('app') || key.includes('تطبيق')) return CATEGORY_VISUALS.apps;
+  if (key.includes('other') || key.includes('خدمات') || key.includes('أخرى') || key.includes('اخرى')) return CATEGORY_VISUALS.other;
+  return CATEGORY_VISUALS.generic;
+}
+
 export function categoryIcon(cat) {
   const key = `${cat.slug || ''} ${cat.name || ''}`.toLowerCase();
   if (key.includes('game') || key.includes('لعبة') || key.includes('ألعاب') || key.includes('العاب')) return '🎮';
