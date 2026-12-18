@@ -40,7 +40,7 @@ export async function renderHome() {
 
   const hero = el('section', { class: 'hero' },
     el('img', { class: 'hero-logo', src: '/assets/logo.svg', alt: 'شعار Gedo Store — التاج الملكي', width: 108, height: 108 }),
-    el('h1', { class: 'hero-title' }, site.name, el('span', { class: 'hero-title-ar' }, 'متجر الخدمات الرقمية')),
+    el('h1', { class: 'hero-title' }, site.siteName || 'Gedo Store', el('span', { class: 'hero-title-ar' }, 'متجر الخدمات الرقمية')),
     el('p', { class: 'hero-sub' }, 'تطبيقات، ألعاب، متابعين السوشيال ميديا، وخدمات أخرى — بأسعار واضحة وإتمام سريع من محفظتك.'),
     el('div', { class: 'hero-actions' },
       el('a', { class: 'btn btn-gold', href: waHref('مرحباً Gedo Store، أحتاج مساعدة') , target: '_blank', rel: 'noopener' },
@@ -162,7 +162,10 @@ export async function renderProduct(id) {
   const user = await refreshUser();
   let product;
   try {
-    product = await api(`/api/products/${encodeURIComponent(id)}`);
+    const res = await api(`/api/products/${encodeURIComponent(id)}`);
+    product = res.product;
+    product.categoryName = res.category ? res.category.name : '';
+    product.categorySlug = res.category ? res.category.slug : '';
   } catch (err) {
     if (err.status === 404) return renderNotFound('المنتج المطلوب غير موجود أو غير متاح حالياً.');
     throw err;
@@ -477,7 +480,7 @@ export async function renderRegister(next) {
         el('div', { class: 'card center', style: 'max-width:480px; margin:0 auto' },
           el('div', { style: 'font-size:2.6rem; line-height:1' }, '⏳'),
           el('h1', { style: 'font-size:1.3rem; margin:8px 0' }, 'تم إنشاء الحساب بنجاح'),
-          el('p', { class: 'muted', style: 'margin:0 0 12px; line-height:1.8' }, (res && res.message) || 'حسابك الآن بانتظار موافقة الإدارة. سيتمكن المسؤول من تفعيل حسابك قريباً، وبعدها يمكنك تسجيل الدخول وشحن المحفظة والشراء.'),
+          el('p', { class: 'muted', style: 'margin:0 0 12px; line-height:1.8' }, 'حسابك الآن بانتظار موافقة الإدارة. سيتمكن المسؤول من تفعيل حسابك قريباً، وبعدها يمكنك تسجيل الدخول وشحن المحفظة والشراء.'),
           el('a', { class: 'btn btn-gold', href: '#/login' }, 'الذهاب لتسجيل الدخول'),
           target ? el('a', { class: 'btn btn-outline btn-block', style: 'margin-top:8px', href: `#/login?next=${encodeURIComponent(target)}` }, 'تسجيل الدخول والمتابعة') : null,
         ),
