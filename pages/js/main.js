@@ -1,4 +1,4 @@
-import { ensureSite, refreshUser, renderHeader, state, el, mount, waHref, WHATSAPP_DISPLAY } from './core.js';
+import { ensureSite, refreshUser, renderHeader, initTheme, state, el, mount, waHref, WHATSAPP_DISPLAY } from './core.js';
 import { renderHome, renderCategory, renderProduct, renderLogin, renderRegister, renderNotFound } from './views/public.js';
 import { renderAccount } from './views/account.js';
 import { renderAdmin } from './views/admin.js';
@@ -43,6 +43,7 @@ async function router() {
 }
 
 async function boot() {
+  initTheme();
   try {
     await ensureSite();
   } catch (err) {

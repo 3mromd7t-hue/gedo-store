@@ -25,6 +25,7 @@ import {
   estimateTotal,
   validQuantity,
   categoryIcon,
+  categoryVisual,
   productMedia,
   waHref,
   WHATSAPP_DISPLAY,
@@ -56,22 +57,14 @@ export async function renderHome() {
 
   const catsSection = el('section', { class: 'section', id: 'categories' },
     el('div', { class: 'section-head' },
-      el('h2', {}, 'الأقسام'),
-      el('span', { class: 'muted small' }, `${fmtNumber(categories.length)} أقسام`),
+      el('h2', {}, 'أقسام المتجر'),
+      el('span', { class: 'muted small' }, 'اضغط على القسم لعرض منتجاته'),
     ),
   );
   if (!categories.length) {
     catsSection.append(el('div', { class: 'empty-state' }, 'لا توجد أقسام متاحة حالياً.'));
   } else {
-    catsSection.append(el('div', { class: 'grid grid-2' }, categories.map((cat) => el('a', { class: 'cat-card', href: `#/c/${encodeURIComponent(cat.slug)}` },
-      el('div', { class: 'cat-icon' }, categoryIcon(cat)),
-      el('div', { class: 'cat-body' },
-        el('div', { class: 'cat-name' }, cat.name),
-        el('div', { class: 'cat-desc' }, cat.description || 'تصفح المنتجات المتاحة في هذا القسم'),
-        el('div', { class: 'cat-meta' }, `${fmtNumber(cat.productCount || 0)} منتج متاح`),
-      ),
-      el('span', { class: 'cat-arrow' }, '←'),
-    ))));
+    catsSection.append(el('div', { class: 'cat-grid' }, categories.map(categoryTile)));
   }
 
   const steps = el('section', { class: 'section' },
@@ -97,6 +90,21 @@ export async function renderHome() {
   mount(el('div', { class: 'page' }, hero, catsSection, steps, support));
 }
 
+function categoryTile(cat) {
+  const visual = categoryVisual(cat);
+  const count = fmtNumber(cat.productCount || 0);
+  return el('a', { class: 'cat-tile', href: `#/c/${encodeURIComponent(cat.slug)}`, 'aria-label': `${cat.name} — ${count} منتج` },
+    el('div', { class: 'cat-tile-media' },
+      el('img', { src: visual.image, alt: cat.name, width: 400, height: 400, loading: 'lazy' }),
+      el('span', { class: 'cat-tile-count' }, `${count} منتج`),
+    ),
+    el('div', { class: 'cat-tile-plate' },
+      el('span', { class: 'cat-tile-name' }, cat.name),
+      el('span', { class: 'cat-tile-cta' }, 'تصفح القسم ←'),
+    ),
+  );
+}
+
 function stepCard(n, title, desc) {
   return el('div', { class: 'step-card' },
     el('div', { class: 'step-num' }, n),
@@ -118,13 +126,15 @@ export async function renderCategory(slug) {
   }
   const { category, products } = data;
 
+  const visual = categoryVisual(category);
   const head = el('div', { class: 'page-head' },
     el('a', { class: 'back-link', href: '#/' }, '→ الرئيسية'),
-    el('div', { class: 'row gap-lg' },
-      el('div', { class: 'cat-icon big' }, categoryIcon(category)),
-      el('div', {},
-        el('h1', { style: 'margin:0' }, category.name),
-        el('p', { class: 'muted small', style: 'margin:4px 0 0' }, category.description || 'اختر المنتج وحدد الكمية المطلوبة.'),
+    el('div', { class: 'cat-hero' },
+      el('img', { class: 'cat-hero-img', src: visual.image, alt: category.name, width: 400, height: 400 }),
+      el('div', { class: 'cat-hero-text' },
+        el('h1', {}, category.name),
+        el('p', {}, category.description || 'اختر المنتج وحدد الكمية المطلوبة.'),
+        el('span', { class: 'badge badge-gold' }, `${fmtNumber(products.length)} منتج متاح`),
       ),
     ),
   );
@@ -236,26 +246,20 @@ export async function renderProduct(id) {
     const total = issue ? null : estimateTotal(product, qty);
     totalValue.textContent = total ? money(total) : '—';
     qtyNote.textContent = issue || '';
-    qtyNote.style.color = issue ? '#ffb4b5' : '';
+    qtyNote.style.color = issue ? 'var(--danger-text)' : '';
     if (user) {
       if (total) {
         const after = user.balanceCents - total;
         if (after >= 0) {
+          balanceInfo.className = 'balance-hint ok';
           balanceInfo.replaceChildren('رصيدك الحالي: ', el('b', {}, money(user.balanceCents)), ' — المتبقي بعد الطلب: ', el('b', {}, money(after)));
-          balanceInfo.style.color = '';
-          balanceInfo.style.background = 'rgba(47, 191, 107, 0.08)';
-          balanceInfo.style.borderColor = 'rgba(47, 191, 107, 0.35)';
         } else {
+          balanceInfo.className = 'balance-hint warn';
           balanceInfo.replaceChildren('رصيدك الحالي ', el('b', {}, money(user.balanceCents)), ' لا يكفي لهذا الطلب. تحتاج إيداع ', el('b', {}, money(-after)), ' على الأقل.');
-          balanceInfo.style.color = '#f6d59b';
-          balanceInfo.style.background = 'rgba(231, 169, 59, 0.1)';
-          balanceInfo.style.borderColor = 'rgba(231, 169, 59, 0.4)';
         }
       } else {
+        balanceInfo.className = 'balance-hint';
         balanceInfo.replaceChildren('رصيدك الحالي: ', el('b', {}, money(user.balanceCents)));
-        balanceInfo.style.color = '';
-        balanceInfo.style.background = '';
-        balanceInfo.style.borderColor = '';
       }
     }
     buyBtn.disabled = Boolean(issue);
@@ -290,7 +294,7 @@ export async function renderProduct(id) {
       const issue = validQuantity(product, qty);
       if (issue) {
         qtyNote.textContent = issue;
-        qtyNote.style.color = '#ffb4b5';
+        qtyNote.style.color = 'var(--danger-text)';
         return;
       }
       const accountLink = linkInput.value.trim();

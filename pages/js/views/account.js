@@ -205,7 +205,7 @@ export async function loadOrders(panel) {
 
 function orderSteps(order) {
   if (order.status === 'cancelled') {
-    return el('div', { class: 'small', style: 'color:#ffb4b5' }, 'تم إلغاء الطلب واسترداد المبلغ إلى محفظتك.');
+    return el('div', { class: 'small', style: 'color:var(--danger-text)' }, 'تم إلغاء الطلب واسترداد المبلغ إلى محفظتك.');
   }
   const steps = ['pending', 'processing', 'completed'];
   const idx = steps.indexOf(order.status);
