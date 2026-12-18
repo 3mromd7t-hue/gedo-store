@@ -332,6 +332,39 @@ async function loadProducts(panel) {
     return;
   }
 
+  async function toggleProduct(p) {
+    try {
+      await api(`/api/admin/products/${p.id}`, { method: 'PATCH', body: { isActive: !p.isActive } });
+      toast(!p.isActive ? 'تم تفعيل المنتج' : 'تم تعطيل المنتج', 'success');
+      hardReload();
+    } catch (err) {
+      toast(err.message, 'error');
+    }
+  }
+
+  function deleteProduct(p) {
+    openModal({
+      title: 'حذف المنتج',
+      content: () => el('div', { class: 'stack' },
+        el('p', { style: 'margin:0; line-height:1.9' }, `سيتم تعطيل المنتج «${p.name}»؟ المنتجات التي لها طلبات سابقة لا تُحذف — يمكنك تعطيلها لإخفائها من المتجر.`),
+        el('div', { class: 'row wrap' },
+          el('button', { class: 'btn btn-gold', type: 'button', onclick: async () => {
+            try {
+              const r = await api(`/api/admin/products/${p.id}`, { method: 'DELETE' });
+              toast(r.deleted ? 'تم حذف المنتج' : 'تم تعطيل المنتج لوجود طلبات مرتبطة به', 'success');
+              hardReload();
+            } catch (err) {
+              toast(err.message, 'error');
+            }
+          } }, 'تأكيد'),
+          el('div', { class: 'row wrap' },
+            el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => openModal_Close() }, 'إلغاء'),
+          ),
+        ),
+      ),
+    }).open();
+  }
+
   panel.replaceChildren(
     filterRow,
     ...products.map((p) => el('div', { class: 'list-item' },
@@ -357,37 +390,6 @@ async function loadProducts(panel) {
         p.accountLinkLabel ? el('span', {}, `اسم الحقل: ${p.accountLinkLabel}`) : null,
       ),
     )),
-
-    async function toggleProduct(p) {
-      try {
-        await api(`/api/admin/products/${p.id}`, { method: 'PATCH', body: { isActive: !p.isActive } });
-        toast(!p.isActive ? 'تم تفعيل المنتج' : 'تم تعطيل المنتج', 'success');
-        hardReload();
-      } catch (err) {
-        toast(err.message, 'error');
-      }
-    }
-
-    function deleteProduct(p) {
-      openModal({
-        title: 'حذف المنتج',
-        content: () => el('div', { class: 'stack' },
-          el('p', { style: 'margin:0; line-height:1.9' }, `سيتم تعطيل المنتج «${p.name}»؟ المنتجات التي لها طلبات سابقة لا تُحذف — يمكنك تعطيلها لإخفائها من المتجر.`),
-          el('div', { class: 'row wrap' },
-            el('button', { class: 'btn btn-gold', type: 'button', onclick: async () => {
-              try {
-                const r = await api(`/api/admin/products/${p.id}`, { method: 'DELETE' });
-                toast(r.deleted ? 'تم حذف المنتج' : 'تم تعطيل المنتج لوجود طلبات مرتبطة به', 'success');
-                hardReload();
-              } catch (err) {
-                toast(err.message, 'error');
-              }
-            } }, 'تأكيد'),
-            el('a', { class: 'btn btn-ghost', href: '#/admin/products', onclick: hardReload }, 'إلغاء'),
-          ),
-        ),
-      }).open();
-    },
   );
 }
 
