@@ -373,7 +373,9 @@ test('Gedo Store API end-to-end', async (t) => {
     for (const expected of ['deposit', 'purchase', 'refund', 'adjustment']) assert.ok(txTypes.has(expected), `missing ${expected} transaction`);
     const stats = await call('GET', '/api/admin/stats', { cookie: state.admin });
     assert.equal(stats.status, 200);
-    assert.equal(stats.data.stats.orders, 1);
+    assert.equal(stats.data.stats.totalOrders, 1);
+    assert.equal(stats.data.stats.customers, 2);
+    assert.equal(stats.data.stats.pendingDeposits, 0);
   });
 
   await t.test('logout invalidates the session', async () => {
