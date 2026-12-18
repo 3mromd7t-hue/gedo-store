@@ -43,8 +43,8 @@ test('Gedo Store API end-to-end', async (t) => {
 
     const site = await call('GET', '/api/site');
     assert.equal(site.status, 200);
-    assert.equal(site.data.site.name, 'Gedo Store');
-    assert.equal(site.data.site.whatsapp, '01115835885');
+    assert.equal(site.data.siteName, 'Gedo Store');
+    assert.equal(site.data.whatsapp, '01115835885');
 
     const cats = await call('GET', '/api/categories');
     assert.equal(cats.status, 200);
@@ -356,13 +356,12 @@ test('Gedo Store API end-to-end', async (t) => {
     assert.ok(tx.data.transactions.some((x) => x.type === 'refund' && x.amountCents === 275000));
 
     // Admin manual wallet adjustments.
-    const adjustDown = await call('POST', `/api/admin/customers/${state.c2}/adjust`, { cookie: state.admin, body: { amount: '2.5', note: 'اختبار' } });
+    const adjustDown = await call('POST', `/api/admin/customers/${state.customer2}/adjust`, { cookie: state.admin, body: { amount: '2.5', note: 'اختبار' } });
     assert.equal(adjustDown.status, 200);
     assert.equal((await call('GET', '/api/auth/me', { cookie: state.c2 })).data.user.balanceCents, 250);
-    const overdraft = await call('POST', `/api/admin/customers/${state.c2}/adjust`, { cookie: state.admin, body: { amount: '-100' } });
+    const overdraft = await call('POST', `/api/admin/customers/${state.customer2}/adjust`, { cookie: state.admin, body: { amount: '-100' } });
     assert.equal(overdraft.status, 402);
     assert.equal((await call('GET', '/api/auth/me', { cookie: state.c2 })).data.user.balanceCents, 250);
-
     // Admin views across the store.
     const adminOrders = await call('GET', '/api/admin/orders', { cookie: state.admin });
     assert.equal(adminOrders.data.orders.length, 1);
