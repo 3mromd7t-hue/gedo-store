@@ -160,7 +160,25 @@ export function toast(message, kind = 'info') {
   setTimeout(() => item.remove(), 3800);
 }
 
-export function openModal(title, contentNode) {
+export function openModal(titleOrOptions, contentNode) {
+  // Object form: openModal({ title, content: (close) => node }) returns { open, close }
+  // so callers can build a dialog lazily on click.
+  if (titleOrOptions && typeof titleOrOptions === 'object') {
+    const opts = titleOrOptions;
+    return {
+      open() {
+        const body = el('div', {});
+        const close = openModal(opts.title, body);
+        const built = typeof opts.content === 'function' ? opts.content(close) : opts.content;
+        if (built) body.replaceChildren(built);
+      },
+      close() {
+        const root = document.getElementById('modal-root');
+        if (root) root.replaceChildren();
+      },
+    };
+  }
+  const title = titleOrOptions;
   const root = document.getElementById('modal-root');
   if (!root) return () => {};
   const close = () => root.replaceChildren();

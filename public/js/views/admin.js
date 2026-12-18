@@ -345,7 +345,7 @@ async function loadProducts(panel) {
   function deleteProduct(p) {
     openModal({
       title: 'حذف المنتج',
-      content: () => el('div', { class: 'stack' },
+      content: (close) => el('div', { class: 'stack' },
         el('p', { style: 'margin:0; line-height:1.9' }, `سيتم تعطيل المنتج «${p.name}»؟ المنتجات التي لها طلبات سابقة لا تُحذف — يمكنك تعطيلها لإخفائها من المتجر.`),
         el('div', { class: 'row wrap' },
           el('button', { class: 'btn btn-gold', type: 'button', onclick: async () => {
@@ -357,9 +357,7 @@ async function loadProducts(panel) {
               toast(err.message, 'error');
             }
           } }, 'تأكيد'),
-          el('div', { class: 'row wrap' },
-            el('button', { class: 'btn btn-ghost', type: 'button', onclick: () => openModal_Close() }, 'إلغاء'),
-          ),
+          el('button', { class: 'btn btn-ghost', type: 'button', onclick: close }, 'إلغاء'),
         ),
       ),
     }).open();
