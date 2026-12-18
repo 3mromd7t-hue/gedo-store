@@ -45,6 +45,17 @@ export function createLocalStore(options = {}) {
     }
   }
 
+  // Seed the four store categories on an empty store (same seed as the Supabase migration).
+  if (!state.categories.length) {
+    const created = nowIso();
+    state.categories = [
+      { id: uuid(), name: 'تطبيقات', slug: 'apps', description: 'اشتراكات وتطبيقات مميزة', sortOrder: 1, isActive: true, createdAt: created },
+      { id: uuid(), name: 'ألعاب', slug: 'games', description: 'شدات وصناديق وعروض ألعاب', sortOrder: 2, isActive: true, createdAt: created },
+      { id: uuid(), name: 'متابعين السوشيال ميديا', slug: 'social-media', description: 'متابعين، إعجابات، ومشاهدات', sortOrder: 3, isActive: true, createdAt: created },
+      { id: uuid(), name: 'خدمات أخرى', slug: 'other-services', description: 'خدمات رقمية متنوعة', sortOrder: 4, isActive: true, createdAt: created },
+    ];
+  }
+
   let chain = Promise.resolve();
   function exclusive(fn) {
     const run = chain.then(fn);
