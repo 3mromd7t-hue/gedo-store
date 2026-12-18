@@ -159,7 +159,7 @@ test('Gedo Store API end-to-end', async (t) => {
 
     const p2 = await call('POST', '/api/admin/products', {
       cookie: state.admin,
-      body: { categoryId: social.id, name: 'متابعين انستجرام', pricingMethod: 'per_order', unitPrice: '120' },
+      body: { categoryId: social.id, name: 'متابعين انستجرام', pricingMethod: 'per_order', unitPrice: '120', requiresAccountLink: false },
     });
     assert.equal(p2.status, 201);
     assert.equal(p2.data.product.unitPriceCents, 12000);
