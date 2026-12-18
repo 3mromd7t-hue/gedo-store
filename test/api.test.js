@@ -369,7 +369,8 @@ test('Gedo Store API end-to-end', async (t) => {
     const adminDeposits = await call('GET', '/api/admin/deposits', { cookie: state.admin });
     assert.equal(adminDeposits.data.deposits.length, 2);
     const adminTx = await call('GET', '/api/admin/transactions', { cookie: state.admin });
-    assert.ok(adminTx.data.transactions.length >= 5);
+    const txTypes = new Set(adminTx.data.transactions.map((x) => x.type));
+    for (const expected of ['deposit', 'purchase', 'refund', 'adjustment']) assert.ok(txTypes.has(expected), `missing ${expected} transaction`);
     const stats = await call('GET', '/api/admin/stats', { cookie: state.admin });
     assert.equal(stats.status, 200);
     assert.equal(stats.data.stats.orders, 1);
