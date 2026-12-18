@@ -1,0 +1,18 @@
+{
+  "name": "gedo-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gedo Store - Arabic RTL digital services store (apps, games, social media followers, other services)",
+  "type": "module",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js",
+    "build": "node scripts/build.js",
+    "test": "node --test test/",
+    "seed:admin": "node scripts/seed-admin.js",
+    "migration:print": "node scripts/print-migration.js"
+  }
+}
