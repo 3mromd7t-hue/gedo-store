@@ -77,7 +77,7 @@ export function buildSite({ root = defaultRoot } = {}) {
   const publicDir = join(root, 'public');
   const distDir = join(root, 'dist');
 
-  if (!existsSync(publicDir)) throw new Error('public/ directory not found');
+  if (!existsSync(publicDir) && !existsSync(pagesDir)) throw new Error('public/ directory not found');
 
   const stats = { copied: 0, updated: 0, unchanged: 0, keptNewer: [] };
   let source = 'public';
