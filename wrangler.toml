@@ -5,8 +5,8 @@
 #   wrangler secret put ADMIN_EMAIL
 #   wrangler secret put ADMIN_PASSWORD
 # 1) Apply supabase/migrations/0001_gedo_store.sql to the Supabase project.
-# 2) npm run build   (copies the SPA into pages/)
-# 3) npx wrangler deploy
+# 2) npm run build   (syncs pages/ -> public/ and builds dist/)
+# 3) npx wrangler deploy   (serves static assets from ./pages)
 
 name = "gedo-store"
 main = "worker/index.js"

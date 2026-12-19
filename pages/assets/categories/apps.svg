@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="قسم التطبيقات">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="34%" r="82%">
+      <stop offset="0" stop-color="#33280f"/>
+      <stop offset="0.55" stop-color="#16130c"/>
+      <stop offset="1" stop-color="#07070a"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbe6a2"/>
+      <stop offset="0.45" stop-color="#e0ba4f"/>
+      <stop offset="1" stop-color="#a1751a"/>
+    </linearGradient>
+    <linearGradient id="goldSoft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3c9"/>
+      <stop offset="1" stop-color="#c7972c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f3d071" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#f3d071" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="195" r="165" fill="url(#glow)"/>
+  <circle cx="200" cy="195" r="148" fill="none" stroke="#d4af37" stroke-opacity="0.22" stroke-width="2"/>
+  <circle cx="200" cy="195" r="124" fill="none" stroke="#d4af37" stroke-opacity="0.16" stroke-width="1.6" stroke-dasharray="3 12"/>
+  <!-- decorative sparkles -->
+  <path d="M92 96l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="#f4d47c" fill-opacity="0.75"/>
+  <path d="M315 110l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#f4d47c" fill-opacity="0.55"/>
+  <circle cx="318" cy="286" r="5" fill="#f4d47c" fill-opacity="0.45"/>
+  <circle cx="84" cy="272" r="4" fill="#f4d47c" fill-opacity="0.4"/>
+  <!-- premium phone -->
+  <rect x="128" y="58" width="144" height="284" rx="30" fill="#0c0c11" stroke="url(#gold)" stroke-width="6"/>
+  <rect x="142" y="84" width="116" height="214" rx="16" fill="#13131b" stroke="#d4af37" stroke-opacity="0.25" stroke-width="1.5"/>
+  <rect x="178" y="68" width="44" height="7" rx="3.5" fill="#d4af37" fill-opacity="0.65"/>
+  <rect x="184" y="306" width="32" height="5" rx="2.5" fill="#d4af37" fill-opacity="0.6"/>
+  <!-- app grid tiles -->
+  <rect x="154" y="96" width="42" height="42" rx="12" fill="url(#gold)"/>
+  <rect x="204" y="96" width="42" height="42" rx="12" fill="#2b2110" stroke="url(#gold)" stroke-width="2.5"/>
+  <rect x="154" y="146" width="42" height="42" rx="12" fill="#2b2110" stroke="url(#gold)" stroke-width="2.5"/>
+  <rect x="204" y="146" width="42" height="42" rx="12" fill="url(#goldSoft)"/>
+  <rect x="154" y="196" width="42" height="42" rx="12" fill="url(#goldSoft)"/>
+  <rect x="204" y="196" width="42" height="42" rx="12" fill="#2b2110" stroke="url(#gold)" stroke-width="2.5"/>
+  <!-- play icon in first tile -->
+  <path d="M170 108l14 9-14 9z" fill="#1a1305"/>
+  <!-- download arrow in highlighted tile -->
+  <path d="M225 160v12m0 0l-6-6m6 6l6-6M217 176h16" stroke="#1a1305" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <!-- app drawer pill -->
+  <rect x="170" y="252" width="60" height="18" rx="9" fill="none" stroke="url(#gold)" stroke-width="2.5"/>
+  <rect x="181" y="258" width="16" height="6" rx="3" fill="#e5c25e"/>
+  <rect x="203" y="258" width="16" height="6" rx="3" fill="#e5c25e" fill-opacity="0.5"/>
+</svg>

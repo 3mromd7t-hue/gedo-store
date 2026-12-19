@@ -1,6 +1,5 @@
 node_modules/
 dist/
-pages/
 data/
 .env
 .env.*

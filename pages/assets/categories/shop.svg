@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="قسم المتجر">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="82%">
+      <stop offset="0" stop-color="#312710"/>
+      <stop offset="0.55" stop-color="#15120c"/>
+      <stop offset="1" stop-color="#07070a"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbe6a2"/>
+      <stop offset="0.45" stop-color="#e0ba4f"/>
+      <stop offset="1" stop-color="#a1751a"/>
+    </linearGradient>
+    <linearGradient id="goldSoft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3c9"/>
+      <stop offset="1" stop-color="#c7972c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f3d071" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#f3d071" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="200" r="165" fill="url(#glow)"/>
+  <circle cx="200" cy="200" r="150" fill="none" stroke="#d4af37" stroke-opacity="0.22" stroke-width="2"/>
+  <path d="M80 112l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#f4d47c" fill-opacity="0.7"/>
+  <path d="M322 118l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#f4d47c" fill-opacity="0.55"/>
+  <!-- shopping bag -->
+  <path d="M130 150h140l16 162c2 12-8 22-20 22H134c-12 0-22-10-20-22z" fill="url(#gold)" stroke="#8a6210" stroke-width="3"/>
+  <path d="M158 150c0-30 18-50 42-50s42 20 42 50" fill="none" stroke="#fbe6a2" stroke-width="10" stroke-linecap="round"/>
+  <path d="M158 150c0-30 18-50 42-50s42 20 42 50" fill="none" stroke="#8a6210" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- crown emblem on bag -->
+  <path d="M158 246l14 18 28-28 28 28 14-18-6 40h-72z" fill="#1b1406" fill-opacity="0.8" stroke="#fff3c9" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="160" cy="246" r="5" fill="#fff3c9"/>
+  <circle cx="240" cy="246" r="5" fill="#fff3c9"/>
+  <circle cx="200" cy="232" r="6" fill="#fff3c9"/>
+</svg>

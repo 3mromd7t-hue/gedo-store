@@ -35,7 +35,7 @@ ADMIN_EMAIL=admin@example.com ADMIN_PASSWORD='كلمة-مرور-قوية' npm st
 
 ```bash
 npm test          # اختبارات حساب الأسعار + اختبار تكامل كامل للـ API (node:test)
-npm run build     # ينسخ public/ إلى dist/ و pages/ ويولّد build-manifest.json
+npm run build     # يدمج pages/ (المصدر) في public/ دون الكتابة فوق ملفات أحدث، ثم يبني dist/ ويولّد build-manifest.json
 ```
 
 ## Supabase (التخزين الدائم)

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="قسم خدمات أخرى">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="82%">
+      <stop offset="0" stop-color="#312710"/>
+      <stop offset="0.55" stop-color="#15120c"/>
+      <stop offset="1" stop-color="#07070a"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbe6a2"/>
+      <stop offset="0.45" stop-color="#e0ba4f"/>
+      <stop offset="1" stop-color="#a1751a"/>
+    </linearGradient>
+    <linearGradient id="goldSoft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff3c9"/>
+      <stop offset="1" stop-color="#c7972c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#f3d071" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#f3d071" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg)"/>
+  <circle cx="200" cy="200" r="165" fill="url(#glow)"/>
+  <circle cx="200" cy="200" r="150" fill="none" stroke="#d4af37" stroke-opacity="0.22" stroke-width="2"/>
+  <circle cx="200" cy="200" r="126" fill="none" stroke="#d4af37" stroke-opacity="0.16" stroke-width="1.6" stroke-dasharray="3 12"/>
+  <!-- sparkles & stars -->
+  <path d="M76 106l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#f4d47c" fill-opacity="0.75"/>
+  <path d="M326 116l4 11 11 4-11 4-4 11-4-11-11-4 11-4z" fill="#f4d47c" fill-opacity="0.6"/>
+  <path d="M320 292l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#f4d47c" fill-opacity="0.5"/>
+  <!-- gift box -->
+  <rect x="102" y="188" width="196" height="148" rx="16" fill="url(#gold)" stroke="#8a6210" stroke-width="3"/>
+  <rect x="88" y="162" width="224" height="46" rx="12" fill="url(#goldSoft)" stroke="#8a6210" stroke-width="3"/>
+  <rect x="182" y="162" width="36" height="174" fill="#1b1406" fill-opacity="0.75"/>
+  <path d="M200 162c-10-30-52-42-62-18-8 20 28 24 62 18zM200 162c10-30 52-42 62-18 8 20-28 24-62 18z" fill="url(#goldSoft)" stroke="#8a6210" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="200" cy="160" r="13" fill="#1b1406" stroke="#fbe6a2" stroke-width="3"/>
+  <!-- shine on lid -->
+  <rect x="112" y="174" width="52" height="7" rx="3.5" fill="#fff6d6" fill-opacity="0.7"/>
+  <rect x="112" y="204" width="46" height="7" rx="3.5" fill="#fff6d6" fill-opacity="0.45"/>
+  <!-- floating coin -->
+  <circle cx="300" cy="226" r="26" fill="url(#goldSoft)" stroke="#8a6210" stroke-width="3"/>
+  <path d="M300 212v28M291 220h18M291 232h18" stroke="#1b1406" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="96" cy="264" r="20" fill="#1a1610" stroke="url(#gold)" stroke-width="4"/>
+  <path d="M96 254l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#f4d47c"/>
+</svg>

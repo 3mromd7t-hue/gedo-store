@@ -107,7 +107,8 @@ export async function startServer({ env = process.env, staticDir } = {}) {
         const data = await readFile(filePath);
         const ext = extname(filePath).toLowerCase();
         const headers = { 'content-type': MIME[ext] || 'application/octet-stream' };
-        headers['cache-control'] = ext === '.html' ? 'no-cache' : 'public, max-age=3600';
+        // HTML/CSS/JS are unversioned: always revalidate so a new deploy is visible immediately.
+        headers['cache-control'] = ['.html', '.css', '.js'].includes(ext) ? 'no-cache' : 'public, max-age=3600';
         headers['x-content-type-options'] = 'nosniff';
         headers['referrer-policy'] = 'strict-origin-when-cross-origin';
         headers['x-frame-options'] = 'DENY';
